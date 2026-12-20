@@ -11,10 +11,13 @@ spec:
     path: k8s
   destination:
     server: https://kubernetes.default.svc
-    namespace: python
+    namespace: python-app
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+
+  diff:
+    applicationSetMode: Cluster
