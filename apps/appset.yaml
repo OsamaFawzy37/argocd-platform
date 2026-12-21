@@ -7,10 +7,10 @@ spec:
   generators:
     - list:
         elements:
-          - appName: python-app
-            repoURL: https://github.com/OsamaFawzy37/python-app.git
+          - appName: dot-net-app
+            repoURL: https://github.com/OsamaFawzy37/dot-net-app.git
             path: k8s
-            namespace: default
+            namespace: dot-net-app
           - appName: java-app
             repoURL: https://github.com/OsamaFawzy37/java-app.git
             path: k8s
