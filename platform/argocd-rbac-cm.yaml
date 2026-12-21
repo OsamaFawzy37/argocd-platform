@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: argocd-rbac-cm
+    app.kubernetes.io/part-of: argocd
+data:
+  policy.default: role:readonly
+  policy.csv: |
+    # Local user permissions scoped strictly to their own Application in my-apps
+    p, dotnet-user, applications, *, my-apps/dot-net-app, allow
+    p, java-user, applications, *, my-apps/java-app, allow
+
