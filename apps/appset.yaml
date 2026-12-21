@@ -14,7 +14,7 @@ spec:
           - appName: java-app
             repoURL: https://github.com/OsamaFawzy37/java-app.git
             path: k8s
-            namespace: default
+            namespace: java-app
   template:
     metadata:
       name: '{{appName}}'
