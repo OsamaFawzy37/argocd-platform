@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: my-apps
+  namespace: argocd
+spec:
+  description: Project for dot-net-app and java-app
+  sourceRepos:
+    - 'https://github.com/OsamaFawzy37/*'
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: 'dot-net-app'
+    - server: https://kubernetes.default.svc
+      namespace: 'java-app'
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace

@@ -19,7 +19,7 @@ spec:
     metadata:
       name: '{{appName}}'
     spec:
-      project: default
+      project: my-apps
       source:
         repoURL: '{{repoURL}}'
         targetRevision: main
