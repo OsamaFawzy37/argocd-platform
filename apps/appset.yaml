@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: my-apps-set
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - appName: python-app
+            repoURL: https://github.com/OsamaFawzy37/python-app.git
+            path: k8s
+            namespace: default
+          - appName: java-app
+            repoURL: https://github.com/OsamaFawzy37/java-app.git
+            path: k8s
+            namespace: default
+  template:
+    metadata:
+      name: '{{appName}}'
+    spec:
+      project: default
+      source:
+        repoURL: '{{repoURL}}'
+        targetRevision: main
+        path: '{{path}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{namespace}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
